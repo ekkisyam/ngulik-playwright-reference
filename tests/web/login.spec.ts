@@ -1,12 +1,13 @@
 import { test, expect } from '@playwright/test';
+import { loginAs } from '../../helpers/auth.helper';
+import { LoginPage } from '../../pages/LoginPage';
 
-test.describe('Sesi 1 — Autentikasi Member di TWE Space', () => {
+test.describe('Web Auth — Refactor Helper & POM Minimalis', () => {
   test('member bisa login valid dan melihat katalog ruang Jakarta', async ({ page }) => {
-    await page.goto('/login');
+    const loginPage = new LoginPage(page);
 
-    await page.getByLabel('Email').fill('member1@twe.test');
-    await page.getByLabel('Password', { exact: true }).fill('Password123!');
-    await page.getByRole('button', { name: 'Masuk' }).click();
+    await loginPage.goto();
+    await loginPage.login('member1@twe.test', 'Password123!');
 
     await expect(page).toHaveURL(/\/spaces$/);
     await expect(page.getByRole('heading', { name: 'Cari Ruang Meeting' })).toBeVisible();
@@ -20,14 +21,23 @@ test.describe('Sesi 1 — Autentikasi Member di TWE Space', () => {
   });
 
   test('login gagal 401 menampilkan pesan error di role alert', async ({ page }) => {
-    await page.goto('/login');
+    const loginPage = new LoginPage(page);
 
-    await page.getByLabel('Email').fill('member1@twe.test');
-    await page.getByLabel('Password', { exact: true }).fill('SalahBanget123!');
-    await page.getByRole('button', { name: 'Masuk' }).click();
+    await loginPage.goto();
+    await loginPage.login('member1@twe.test', 'SalahBanget123!');
 
     await expect(page).toHaveURL(/\/login$/);
-    await expect(page.getByRole('alert')).toBeVisible();
+    await expect(loginPage.alertBanner).toBeVisible();
+  });
+
+  test('member bisa logout lewat Account Menu dropdown', async ({ page }) => {
+    await loginAs(page, 'member1@twe.test', 'Password123!');
+    await expect(page).toHaveURL(/\/spaces$/);
+
+    await page.getByRole('button', { name: /Budi Santoso/i }).click();
+    await page.getByRole('button', { name: 'Keluar' }).click();
+
+    await expect(page).toHaveURL(/\/login$/);
   });
 
   test('PR Sesi 1 (Pilihan A): register akun member baru dengan email dinamis', async ({ page }) => {
@@ -41,18 +51,5 @@ test.describe('Sesi 1 — Autentikasi Member di TWE Space', () => {
 
     await expect(page).toHaveURL(/\/spaces$/);
     await expect(page.getByRole('button', { name: /Peserta Baru/i })).toBeVisible();
-  });
-
-  test('PR Sesi 1 (Pilihan B): member bisa logout lewat Account Menu dropdown', async ({ page }) => {
-    await page.goto('/login');
-    await page.getByLabel('Email').fill('member1@twe.test');
-    await page.getByLabel('Password', { exact: true }).fill('Password123!');
-    await page.getByRole('button', { name: 'Masuk' }).click();
-    await expect(page).toHaveURL(/\/spaces$/);
-
-    await page.getByRole('button', { name: /Budi Santoso/i }).click();
-    await page.getByRole('button', { name: 'Keluar' }).click();
-
-    await expect(page).toHaveURL(/\/login$/);
   });
 });

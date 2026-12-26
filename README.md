@@ -1,8 +1,8 @@
-# Ngulik Playwright — Reference Repo (Batch 1 · Checkpoint Sesi 2)
+# Ngulik Playwright — Reference Repo (Batch 1 · Checkpoint Sesi 3)
 
-Checkpoint Sesi 2 (**Driver Mastery**): semantic locators, Strict Mode scoping (`.filter({ hasText })` & `getByRole('dialog')`), `beforeEach` reset via `POST /testing/reset`, web-first assertions tanpa `waitForTimeout()`, plus contoh PR Sesi 2 (Detail Ruang `/spaces/:id` & Cancel Booking).
+Checkpoint Sesi 3 (**Struktur Framework Rapi & Trace Viewer**): refactor ke `helpers/` (`daysFromNow`, `loginAs`) dan `pages/` (`LoginPage`, `BookingDrawer`, `BookingsPage`) dengan aturan emas POM minimalis (assertion bisnis tetap eksplisit di `tests/web/*.spec.ts`).
 
 ```bash
 npm ci
-npx playwright test
+npx playwright test --trace on
 ```
