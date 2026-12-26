@@ -1,8 +1,8 @@
-name: Ngulik Playwright CI (API + Chromium)
+name: Ngulik Playwright CI (Bonus Multi-Worker)
 
 on:
   push:
-    branches: [main]
+    branches: [bonus/multi-worker-ddt]
   pull_request:
   workflow_dispatch:
 
@@ -26,10 +26,9 @@ jobs:
       - name: Install Chromium only (fast CI)
         run: npx playwright install --with-deps chromium
 
-      - name: Run API & Chromium Playwright Suites
+      - name: Run Multi-Worker API & Chromium Suites
         env:
           BASE_URL: ${{ secrets.BASE_URL }}
-          SANDBOX_ID: ${{ secrets.SANDBOX_ID }}
           MEMBER1_EMAIL: member1@twe.test
           MEMBER1_PASSWORD: ${{ secrets.MEMBER1_PASSWORD }}
           MEMBER2_EMAIL: member2@twe.test

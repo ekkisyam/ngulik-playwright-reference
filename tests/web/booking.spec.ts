@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/auth.fixture';
 import { daysFromNow } from '../../helpers/date.helper';
 import { LoginPage } from '../../pages/LoginPage';
 import { BookingDrawer } from '../../pages/BookingDrawer';
@@ -8,12 +8,8 @@ const MEMBER1_EMAIL = process.env.MEMBER1_EMAIL || 'member1@twe.test';
 const MEMBER1_PASSWORD = process.env.MEMBER1_PASSWORD || 'Password123!';
 
 test.describe('Web Booking — POM Minimalis (Assertion Eksplisit di Spec)', () => {
-  test.beforeEach(async ({ request }) => {
-    const res = await request.post('/testing/reset');
-    expect(res.ok()).toBeTruthy();
-  });
-
-  test('member membuat booking Ruang Merdeka dan melihatnya di Booking Saya', async ({ page }) => {
+  test('member membuat booking Ruang Merdeka dan melihatnya di Booking Saya', async ({ page, sandboxRequest }) => {
+    void sandboxRequest;
     const loginPage = new LoginPage(page);
     const drawer = new BookingDrawer(page);
     const bookingsPage = new BookingsPage(page);
@@ -43,7 +39,8 @@ test.describe('Web Booking — POM Minimalis (Assertion Eksplisit di Spec)', () 
     await expect(card).toContainText('Retrospective Sprint 12');
   });
 
-  test('negative UI: voucher EXPIRED10 ditolak di Booking Drawer', async ({ page }) => {
+  test('negative UI: voucher EXPIRED10 ditolak di Booking Drawer', async ({ page, sandboxRequest }) => {
+    void sandboxRequest;
     const loginPage = new LoginPage(page);
     const drawer = new BookingDrawer(page);
 
@@ -57,7 +54,8 @@ test.describe('Web Booking — POM Minimalis (Assertion Eksplisit di Spec)', () 
     await expect(drawer.alertBanner).toContainText(/kedaluwarsa/i);
   });
 
-  test('member membatalkan booking dan status berubah menjadi CANCELLED', async ({ page }) => {
+  test('member membatalkan booking dan status berubah menjadi CANCELLED', async ({ page, sandboxRequest }) => {
+    void sandboxRequest;
     const loginPage = new LoginPage(page);
     const drawer = new BookingDrawer(page);
     const bookingsPage = new BookingsPage(page);

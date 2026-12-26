@@ -10,6 +10,7 @@ test.describe('Sesi 5 — Hybrid E2E Multi-Role dengan Custom Fixture memberApi'
   test('seed booking >= Rp 500rb via memberApi, approve di UI, verifikasi API & notifikasi', async ({
     page,
     memberApi,
+    approverApi,
   }) => {
     const createRes = await memberApi.post('/bookings', {
       data: {
@@ -37,6 +38,12 @@ test.describe('Sesi 5 — Hybrid E2E Multi-Role dengan Custom Fixture memberApi'
     await loginPage.login(APPROVER_EMAIL, APPROVER_PASSWORD);
     await expect(page).toHaveURL(/\/approvals$/);
     await expect(approvalsPage.heading).toBeVisible();
+
+    // Cross-check antrean via approverApi fixture (paralel-aman!)
+    const queueRes = await approverApi.get('/bookings?status=PENDING_APPROVAL');
+    expect(queueRes.status()).toBe(200);
+    const queueBody = (await queueRes.json()) as { items: Array<{ id: string }> };
+    expect(queueBody.items.some((item) => item.id === booking.id)).toBe(true);
 
     const row = approvalsPage.rowFor('Auditorium Sudirman', 'Budi Santoso');
     await expect(row).toContainText('PENDING_APPROVAL');

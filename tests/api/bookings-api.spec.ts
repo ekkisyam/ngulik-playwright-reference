@@ -1,4 +1,5 @@
-import { test, expect, type APIRequestContext } from '@playwright/test';
+import type { APIRequestContext } from '@playwright/test';
+import { test, expect } from '../../fixtures/auth.fixture';
 import { daysFromNow } from '../../helpers/date.helper';
 
 const MEMBER1_EMAIL = process.env.MEMBER1_EMAIL || 'member1@twe.test';
@@ -20,12 +21,7 @@ async function loginToken(
 }
 
 test.describe('Sesi 4 — Space Booking REST API Suite', () => {
-  test.beforeEach(async ({ request }) => {
-    const resetRes = await request.post('/testing/reset');
-    expect(resetRes.status()).toBe(200);
-  });
-
-  test('1. Positive — GET /spaces filter kota & kapasitas', async ({ request }) => {
+  test('1. Positive — GET /spaces filter kota & kapasitas', async ({ sandboxRequest: request }) => {
     const res = await request.get('/spaces?city=Jakarta&minCapacity=6');
     expect(res.status()).toBe(200);
 
@@ -70,14 +66,14 @@ test.describe('Sesi 4 — Space Booking REST API Suite', () => {
     expect(booking.status).toBe('CONFIRMED');
   });
 
-  test('3. Negative 401 — akses GET /bookings tanpa token ditolak', async ({ request }) => {
+  test('3. Negative 401 — akses GET /bookings tanpa token ditolak', async ({ sandboxRequest: request }) => {
     const res = await request.get('/bookings');
     expect(res.status()).toBe(401);
     const body = (await res.json()) as { message: string };
     expect(body.message).toBeTruthy();
   });
 
-  test('4. Negative 409 — double-booking slot bersinggungan ditolak', async ({ request }) => {
+  test('4. Negative 409 — double-booking slot bersinggungan ditolak', async ({ sandboxRequest: request }) => {
     const token = await loginToken(request, MEMBER1_EMAIL, MEMBER1_PASSWORD);
     const bookingDate = daysFromNow(8);
 
@@ -106,7 +102,7 @@ test.describe('Sesi 4 — Space Booking REST API Suite', () => {
     expect(clash.status()).toBe(409);
   });
 
-  test('5. Negative 422 — booking tanggal masa lalu ditolak', async ({ request }) => {
+  test('5. Negative 422 — booking tanggal masa lalu ditolak', async ({ sandboxRequest: request }) => {
     const token = await loginToken(request, MEMBER1_EMAIL, MEMBER1_PASSWORD);
 
     const res = await request.post('/bookings', {
