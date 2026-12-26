@@ -1,8 +1,8 @@
-# Ngulik Playwright — Reference Repo (Batch 1 · Checkpoint Sesi 1)
+# Ngulik Playwright — Reference Repo (Batch 1 · Checkpoint Sesi 2)
 
-Checkpoint Sesi 1 (**Built from Scratch**): inisialisasi project Playwright TypeScript dengan Chromium saja, `workers: 1`, `X-Sandbox-Id`, test login valid & gagal `401`, plus contoh PR Sesi 1 (Register email dinamis & Logout).
+Checkpoint Sesi 2 (**Driver Mastery**): semantic locators, Strict Mode scoping (`.filter({ hasText })` & `getByRole('dialog')`), `beforeEach` reset via `POST /testing/reset`, web-first assertions tanpa `waitForTimeout()`, plus contoh PR Sesi 2 (Detail Ruang `/spaces/:id` & Cancel Booking).
 
 ```bash
 npm ci
-npx playwright test --ui
+npx playwright test
 ```
