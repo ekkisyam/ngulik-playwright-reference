@@ -1,0 +1,16 @@
+{
+  "name": "ngulik-playwright-reference",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reference repository progresif Ngulik Playwright — Batch 1 (checkpoint/sesi-1 s.d. sesi-5 + bonus/multi-worker-ddt)",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}
