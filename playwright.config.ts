@@ -2,7 +2,7 @@ import 'dotenv/config';
 import { defineConfig, devices } from '@playwright/test';
 
 const BASE_URL = process.env.BASE_URL || 'https://labs.testingwithekki.com';
-const SANDBOX_ID = process.env.SANDBOX_ID || 'ref-batch1-sesi4';
+const SANDBOX_ID = process.env.SANDBOX_ID || 'ref-batch1-main';
 
 export default defineConfig({
   testDir: './tests',
