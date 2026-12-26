@@ -4,6 +4,9 @@ import { LoginPage } from '../../pages/LoginPage';
 import { BookingDrawer } from '../../pages/BookingDrawer';
 import { BookingsPage } from '../../pages/BookingsPage';
 
+const MEMBER1_EMAIL = process.env.MEMBER1_EMAIL || 'member1@twe.test';
+const MEMBER1_PASSWORD = process.env.MEMBER1_PASSWORD || 'Password123!';
+
 test.describe('Web Booking — POM Minimalis (Assertion Eksplisit di Spec)', () => {
   test.beforeEach(async ({ request }) => {
     const res = await request.post('/testing/reset');
@@ -16,7 +19,7 @@ test.describe('Web Booking — POM Minimalis (Assertion Eksplisit di Spec)', () 
     const bookingsPage = new BookingsPage(page);
 
     await loginPage.goto();
-    await loginPage.login('member1@twe.test', 'Password123!');
+    await loginPage.login(MEMBER1_EMAIL, MEMBER1_PASSWORD);
     await expect(page).toHaveURL(/\/spaces$/);
 
     await drawer.openForSpace('Ruang Merdeka');
@@ -45,7 +48,7 @@ test.describe('Web Booking — POM Minimalis (Assertion Eksplisit di Spec)', () 
     const drawer = new BookingDrawer(page);
 
     await loginPage.goto();
-    await loginPage.login('member1@twe.test', 'Password123!');
+    await loginPage.login(MEMBER1_EMAIL, MEMBER1_PASSWORD);
     await expect(page).toHaveURL(/\/spaces$/);
 
     await drawer.openForSpace('Ruang Merdeka');
@@ -60,7 +63,7 @@ test.describe('Web Booking — POM Minimalis (Assertion Eksplisit di Spec)', () 
     const bookingsPage = new BookingsPage(page);
 
     await loginPage.goto();
-    await loginPage.login('member1@twe.test', 'Password123!');
+    await loginPage.login(MEMBER1_EMAIL, MEMBER1_PASSWORD);
     await expect(page).toHaveURL(/\/spaces$/);
 
     await drawer.openForSpace('Ruang Merdeka');

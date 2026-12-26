@@ -1,8 +1,10 @@
-# Ngulik Playwright — Reference Repo (Batch 1 · Checkpoint Sesi 3)
+# Ngulik Playwright — Reference Repo (Batch 1 · Checkpoint Sesi 4)
 
-Checkpoint Sesi 3 (**Struktur Framework Rapi & Trace Viewer**): refactor ke `helpers/` (`daysFromNow`, `loginAs`) dan `pages/` (`LoginPage`, `BookingDrawer`, `BookingsPage`) dengan aturan emas POM minimalis (assertion bisnis tetap eksplisit di `tests/web/*.spec.ts`).
+Checkpoint Sesi 4 (**API Testing, Multi-Project & CI 3 Secrets**): `dotenv`, `.env.example`, pemisahan project `api` & `chromium` tanpa overwrite `extraHTTPHeaders`, 6 skenario REST API (`200`, `201`, `401`, `403` RBAC/IDOR, `409`, `422`), dan workflow `.github/workflows/playwright.yml` dengan cukup 3 GitHub Secrets (`BASE_URL`, `SANDBOX_ID`, `MEMBER1_PASSWORD`).
 
 ```bash
+cp .env.example .env
 npm ci
-npx playwright test --trace on
+npm run test:api
+npm test
 ```
